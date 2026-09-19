@@ -41,31 +41,46 @@ export const capabilityCards: CapabilityCard[] = [
   {
     id: "automation",
     title: "Scripting & Automation",
-    points: [
-      "Python",
-      "MATLAB",
-      "Automation scripting",
-      "Data visualization",
-    ],
+    points: ["Python", "MATLAB", "Automation scripting", "Data visualization"],
   },
 ];
 
-/** Engineering metrics with context so none read as a universal claim (§12). */
-export const engineeringMetrics: Metric[] = [
+/**
+ * Headline engineering-impact metrics for the home page. Only figures
+ * supported by documented project results are used — no aggregate
+ * project-count claims.
+ */
+export const headlineMetrics: Metric[] = [
   {
-    value: "7+",
-    label: "Years of engineering experience",
-    context: "Across thermal, CFD, mechanical, product, and infrastructure work.",
-  },
-  {
-    value: "50+",
-    label: "CFD & simulation projects",
-    context: "ANSYS Fluent and OpenFOAM analyses over the career.",
+    value: "−12 °C",
+    label: "Peak temperature reduction",
+    context:
+      "High-density compute assembly — CHT analysis and airflow redesign (ANSYS Fluent).",
   },
   {
     value: "+18%",
     label: "Thermal-efficiency improvement",
-    context: "Hybrid inverter and air-conditioning system.",
+    context: "Hybrid inverter and air-conditioning system integration.",
+  },
+  {
+    value: "16 → 10 wks",
+    label: "Design-cycle reduction",
+    context: "Design-to-validation cycle on the hybrid system program.",
+  },
+];
+
+/** Secondary metrics — each tied to a specific project or program. */
+export const engineeringMetrics: Metric[] = [
+  {
+    value: "7+",
+    label: "Years of engineering experience",
+    context:
+      "Across thermal, CFD, mechanical, product, and infrastructure work.",
+  },
+  {
+    value: "+28%",
+    label: "Heating-capacity improvement",
+    context: "Counter-flow plate heat-exchanger optimization.",
   },
   {
     value: "−22%",
@@ -73,14 +88,9 @@ export const engineeringMetrics: Metric[] = [
     context: "Through DFMA and layout integration.",
   },
   {
-    value: "16 → 10 wks",
-    label: "Design-cycle reduction",
-    context: "Design-to-validation cycle on the hybrid system program.",
-  },
-  {
-    value: "25/50/75/100%",
-    label: "Heat-load validation stages",
-    context: "Power-module testing under N+1 redundancy.",
+    value: "±5%",
+    label: "Prototype vs. thermal target",
+    context: "Maintained within 5% of thermal-performance targets.",
   },
   {
     value: "N+1",
@@ -88,9 +98,9 @@ export const engineeringMetrics: Metric[] = [
     context: "Verified during staged heat-load testing.",
   },
   {
-    value: "±5%",
-    label: "Prototype vs. thermal target",
-    context: "Maintained within 5% of thermal-performance targets.",
+    value: "25/50/75/100%",
+    label: "Heat-load validation stages",
+    context: "Power-module testing under N+1 redundancy.",
   },
 ];
 
