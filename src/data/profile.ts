@@ -18,13 +18,14 @@ export const profile = {
   email: "bharata.abhinav@gmail.com",
   emailHref: "mailto:bharata.abhinav@gmail.com",
   /** Public links. `null` when unavailable. */
-  linkedinUrl: env.linkedinUrl || null,
-  githubUrl: env.githubUrl || null,
+  linkedinUrl:
+    env.linkedinUrl || "https://www.linkedin.com/in/abhinav-bharata-91035478/",
+  githubUrl: env.githubUrl || "https://github.com/abhinavbharata",
   cfdAgentRepository: env.cfdAgentRepository || null,
   cfdAgentDemo: env.cfdAgentDemo || null,
   /** Path under /public. File may not exist yet — see README. */
   resumePath: "/resume/abhinav-bharata-resume.pdf",
-  resumeAvailable: true,
+  resumeAvailable: false,
   /** Image path under /public. `null` until a headshot is provided. */
   headshot: null as string | null,
   /** Personal domain. `null` when not configured. */

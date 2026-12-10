@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
@@ -14,7 +15,11 @@ export default function CfdAgentRedirect() {
   }, [router]);
   return (
     <div className="py-24 text-center">
-      <p className="font-mono text-sm text-muted">Redirecting to cfd-agent…</p>
+      <p className="text-muted font-mono text-sm">
+        <Link href="/projects/cfd-agent/">
+          Open Sarathi — CAD/CFD Engineering Agent
+        </Link>
+      </p>
     </div>
   );
 }

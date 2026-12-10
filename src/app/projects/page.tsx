@@ -6,10 +6,7 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { ProjectsGallery } from "@/components/projects/projects-gallery";
 import { CtaBand } from "@/components/ui/cta-band";
 import { Button } from "@/components/ui/button";
-import {
-  getProjectCategories,
-  projects,
-} from "@/data/projects";
+import { getProjectCategories, projects } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -27,10 +24,7 @@ export default function ProjectsPage() {
         description="Filter by discipline. Each card opens a full case study — problem, objectives, role, analysis, validation, and results."
       >
         <Breadcrumbs
-          items={[
-            { label: "Home", href: "/" },
-            { label: "Projects" },
-          ]}
+          items={[{ label: "Home", href: "/" }, { label: "Projects" }]}
         />
       </PageHeader>
 
@@ -41,10 +35,13 @@ export default function ProjectsPage() {
         />
       </Container>
 
-      <CtaBand eyebrow="Collaborate" title="Have a data-center, thermal, CFD, or automation challenge?">
+      <CtaBand
+        eyebrow="Collaborate"
+        title="Have a data-center, thermal, CFD, or automation challenge?"
+      >
         <Button href="/contact">Get in touch</Button>
         <Button href="/projects/cfd-agent" variant="secondary">
-          Explore cfd-agent
+          Explore Sarathi
         </Button>
       </CtaBand>
     </>

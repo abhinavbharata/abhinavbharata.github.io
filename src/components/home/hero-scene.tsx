@@ -167,12 +167,14 @@ function FallbackSchematic() {
 export function HeroScene() {
   const [mode, setMode] = React.useState<DataCenterMode>("thermal");
   const [failed, setFailed] = React.useState(false);
+  const [interactive, setInteractive] = React.useState(false);
+  const showModel = interactive && !failed;
   const legend = LEGENDS[mode];
 
   return (
     <div
       className="border-border relative overflow-hidden rounded-xl border bg-[#0a0f14] shadow-2xl"
-      aria-label="Interactive engineering viewport"
+      aria-label="Illustrative engineering viewport"
     >
       {/* Header: mode switcher */}
       <div className="relative z-10 flex items-center justify-between gap-3 border-b border-white/10 bg-black/30 px-3 py-2 backdrop-blur-sm">
@@ -181,38 +183,48 @@ export function HeroScene() {
           role="group"
           aria-label="Visualization mode"
         >
-          {MODES.map((m) => {
-            const active = mode === m.id;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                aria-pressed={active}
-                title={m.hint}
-                onClick={() => setMode(m.id)}
-                className={cn(
-                  "rounded-md px-2.5 py-1 font-mono text-[0.68rem] tracking-[0.12em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-cyan-400",
-                  active
-                    ? "bg-cyan-400/15 text-cyan-300 shadow-[inset_0_0_0_1px_rgba(87,182,198,0.35)]"
-                    : "text-slate-400 hover:text-slate-200",
-                )}
-              >
-                {m.label}
-              </button>
-            );
-          })}
+          {showModel &&
+            MODES.map((m) => {
+              const active = mode === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  aria-pressed={active}
+                  title={m.hint}
+                  onClick={() => setMode(m.id)}
+                  className={cn(
+                    "rounded-md px-2.5 py-1 font-mono text-[0.68rem] tracking-[0.12em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-cyan-400",
+                    active
+                      ? "bg-cyan-400/15 text-cyan-300 shadow-[inset_0_0_0_1px_rgba(87,182,198,0.35)]"
+                      : "text-slate-400 hover:text-slate-200",
+                  )}
+                >
+                  {m.label}
+                </button>
+              );
+            })}
         </div>
         <span className="hidden font-mono text-[0.62rem] tracking-[0.16em] text-slate-500 uppercase sm:block">
-          Data Center Thermal System
+          Illustrative data center model
         </span>
       </div>
 
       {/* Viewport */}
       <div className="relative h-[340px] sm:h-[420px] lg:h-[500px]">
-        {failed ? (
+        {!showModel ? (
           <FallbackSchematic />
         ) : (
           <HeroViewport mode={mode} onError={() => setFailed(true)} />
+        )}
+        {!interactive && (
+          <button
+            type="button"
+            onClick={() => setInteractive(true)}
+            className="absolute bottom-4 left-4 rounded bg-slate-800 px-3 py-2 text-sm text-white"
+          >
+            Explore 3D model
+          </button>
         )}
         {/* Corner ticks — engineering drawing frame */}
         <div
@@ -223,7 +235,7 @@ export function HeroScene() {
 
       {/* Footer: legend */}
       <div className="relative z-10 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-white/10 bg-black/30 px-3 py-2 backdrop-blur-sm">
-        {legend.gradient ? (
+        {showModel && legend.gradient ? (
           <>
             <span className="font-mono text-[0.65rem] text-slate-400">
               {legend.left}
@@ -242,11 +254,10 @@ export function HeroScene() {
           </>
         ) : null}
         <span className="font-mono text-[0.65rem] text-slate-500">
-          {legend.note}
+          {showModel ? legend.note : "Static schematic"}
         </span>
         <span className="ml-auto hidden font-mono text-[0.62rem] text-slate-600 lg:block">
-          Drag to orbit · click scene for wheel zoom · Esc releases · visual
-          representation
+          {showModel && "Drag to orbit · click for wheel zoom · Esc releases"}
         </span>
       </div>
     </div>

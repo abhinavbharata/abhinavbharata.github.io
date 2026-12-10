@@ -56,6 +56,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
+    images: ["/portfolio-preview.png"],
     locale: siteConfig.locale,
     url: siteConfig.url,
     siteName: siteConfig.name,
@@ -64,6 +65,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    images: ["/portfolio-preview.png"],
     title: `${siteConfig.name} | Mechanical Engineer · Data Center · Thermal · CFD`,
     description: siteConfig.description,
   },
@@ -125,15 +127,13 @@ export default function RootLayout({
       className={`${inter.variable} ${manrope.variable} ${plexMono.variable} h-full`}
     >
       <head>
-        <script
-          dangerouslySetInnerHTML={{ __html: themeInitScript() }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript() }} />
       </head>
-      <body className="min-h-full bg-background font-sans text-foreground antialiased">
+      <body className="bg-background text-foreground min-h-full font-sans antialiased">
         <JsonLd data={personJsonLd} />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-contrast"
+          className="focus:bg-accent focus:text-accent-contrast sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:px-4 focus:py-2 focus:text-sm focus:font-medium"
         >
           Skip to content
         </a>

@@ -12,7 +12,7 @@ function trimTrailingSlash(value: string): string {
 
 const siteUrl =
   trimTrailingSlash(process.env.NEXT_PUBLIC_SITE_URL ?? "") ||
-  "http://localhost:3000";
+  "https://abhinavbharata.github.io";
 
 export const env = {
   /** Canonical site origin, no trailing slash. */
@@ -30,6 +30,4 @@ export const env = {
 } as const;
 
 /** Whether the contact form server action can actually send email. */
-export const hasContactTransport = Boolean(
-  env.resendApiKey && env.resendFrom,
-);
+export const hasContactTransport = Boolean(env.resendApiKey && env.resendFrom);

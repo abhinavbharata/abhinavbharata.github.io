@@ -23,26 +23,23 @@ export default function ExperiencePage() {
     <>
       <PageHeader
         eyebrow="Experience"
-        title="Seven years across thermal, CFD, mechanical, product, and infrastructure engineering."
+        title="Mechanical engineering experience"
         description="A detailed professional timeline — responsibilities, achievements, tools, and disciplines for each role."
       >
         <Breadcrumbs
-          items={[
-            { label: "Home", href: "/" },
-            { label: "Experience" },
-          ]}
+          items={[{ label: "Home", href: "/" }, { label: "Experience" }]}
         />
       </PageHeader>
 
       <Container wide className="py-16">
         <div className="mx-auto max-w-3xl">
           {profile.resumeAvailable && (
-            <div className="mb-10 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border bg-surface p-5">
+            <div className="border-border bg-surface mb-10 flex flex-wrap items-center justify-between gap-4 rounded-lg border p-5">
               <div>
-                <p className="font-heading text-sm font-semibold text-foreground">
+                <p className="font-heading text-foreground text-sm font-semibold">
                   Prefer a single-page summary?
                 </p>
-                <p className="mt-1 text-sm text-muted">
+                <p className="text-muted mt-1 text-sm">
                   Download the résumé PDF, or view the digital résumé.
                 </p>
               </div>
@@ -67,7 +64,10 @@ export default function ExperiencePage() {
         </div>
       </Container>
 
-      <CtaBand eyebrow="Next step" title="Looking for a mechanical, thermal, or data-center engineer?">
+      <CtaBand
+        eyebrow="Next step"
+        title="Looking for a mechanical, thermal, or data-center engineer?"
+      >
         <Button href="/contact">Start a conversation</Button>
         <Button href="/projects" variant="secondary">
           See the work

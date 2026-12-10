@@ -33,12 +33,7 @@ function applyTheme(theme: Theme) {
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   // The inline script in <head> sets the initial class before paint.
   // We sync React state to whatever the document currently reflects.
-  const [theme, setThemeState] = React.useState<Theme>(() => {
-    if (typeof document === "undefined") return "dark";
-    return document.documentElement.classList.contains("dark")
-      ? "dark"
-      : "light";
-  });
+  const [theme, setThemeState] = React.useState<Theme>("dark");
 
   const setTheme = React.useCallback((next: Theme) => {
     setThemeState(next);
@@ -74,8 +69,16 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       setThemeState(next);
       applyTheme(next);
     };
+    const sync = requestAnimationFrame(() =>
+      setThemeState(
+        document.documentElement.classList.contains("dark") ? "dark" : "light",
+      ),
+    );
     mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
+    return () => {
+      cancelAnimationFrame(sync);
+      mq.removeEventListener("change", onChange);
+    };
   }, []);
 
   const value = React.useMemo(
@@ -95,4 +98,3 @@ export function useTheme(): ThemeContextValue {
   }
   return ctx;
 }
-

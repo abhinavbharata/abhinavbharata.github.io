@@ -11,29 +11,28 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-auto border-t border-border bg-panel/60">
+    <footer className="border-border bg-panel/60 mt-auto border-t">
       <Container wide className="py-12">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Identity */}
           <div className="md:col-span-5">
-            <p className="font-heading text-base font-semibold text-foreground">
+            <p className="font-heading text-foreground text-base font-semibold">
               {profile.name}
             </p>
-            <p className="mt-1 text-sm text-muted">{profile.primaryTitle}</p>
-            <p className="mt-1 font-mono text-xs text-faint">{profile.extendedTitle}</p>
+            <p className="text-muted mt-1 text-sm">{profile.primaryTitle}</p>
+            <p className="text-faint mt-1 font-mono text-xs">
+              {profile.extendedTitle}
+            </p>
 
-            <ul className="mt-5 space-y-2 text-sm text-muted">
+            <ul className="text-muted mt-5 space-y-2 text-sm">
               <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
-                <a
-                  href={profile.emailHref}
-                  className="hover:text-foreground"
-                >
+                <Mail className="text-accent h-4 w-4" aria-hidden="true" />
+                <a href={profile.emailHref} className="hover:text-foreground">
                   {profile.email}
                 </a>
               </li>
               <li className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-accent" aria-hidden="true" />
+                <MapPin className="text-accent h-4 w-4" aria-hidden="true" />
                 <span>{profile.location}</span>
               </li>
             </ul>
@@ -49,7 +48,7 @@ export function SiteFooter() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-muted transition-colors hover:text-foreground"
+                    className="text-muted hover:text-foreground transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -65,21 +64,23 @@ export function SiteFooter() {
               <a
                 href={asset(profile.resumePath)}
                 download
-                className="mt-3 inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground transition-colors hover:border-border-strong"
+                className="border-border bg-surface text-foreground hover:border-border-strong mt-3 inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm transition-colors"
               >
                 Download PDF
               </a>
             ) : (
-              <p className="mt-3 text-sm text-faint">Available on request.</p>
+              <Link className="text-accent" href="/resume">
+                Digital résumé
+              </Link>
             )}
-            <p className="mt-4 text-xs leading-relaxed text-faint">
+            <p className="text-faint mt-4 text-xs leading-relaxed">
               Certain project details are generalized or omitted to protect
               confidential client and employer information.
             </p>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
+        <div className="border-border text-faint mt-10 flex flex-col gap-2 border-t pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {profile.name}. All rights reserved.
           </p>

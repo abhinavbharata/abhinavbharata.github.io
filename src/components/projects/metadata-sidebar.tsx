@@ -9,13 +9,14 @@ function Row({
   label: string;
   children: React.ReactNode;
 }) {
-  if (!children || (Array.isArray(children) && children.length === 0)) return null;
+  if (!children || (Array.isArray(children) && children.length === 0))
+    return null;
   return (
-    <div className="border-t border-border py-3 first:border-t-0 first:pt-0">
-      <dt className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-faint">
+    <div className="border-border border-t py-3 first:border-t-0 first:pt-0">
+      <dt className="text-faint font-mono text-[0.7rem] tracking-[0.14em] uppercase">
         {label}
       </dt>
-      <dd className="mt-1.5 text-sm text-foreground/90">{children}</dd>
+      <dd className="text-foreground/90 mt-1.5 text-sm">{children}</dd>
     </div>
   );
 }
@@ -26,22 +27,22 @@ function Row({
  */
 export function MetadataSidebar({ project }: { project: Project }) {
   return (
-    <aside className="rounded-lg border border-border bg-surface p-5">
+    <aside className="border-border bg-surface rounded-lg border p-5">
       <p className="eyebrow">Project Metadata</p>
       <dl className="mt-3">
-        <Row label="Industry">{project.industry}</Row>
-        <Row label="Role">{project.role}</Row>
+        <Row label="Context">{project.industry}</Row>
         <Row label="Duration">
-          {project.period ?? [project.startDate, project.endDate].filter(Boolean).join(" – ")}
+          {project.period ??
+            [project.startDate, project.endDate].filter(Boolean).join(" – ")}
         </Row>
         <Row label="Status">{project.status}</Row>
-        <Row label="Software">
+        <Row label="Tools and methods">
           {project.technologies.length > 0 && (
             <ul className="flex flex-wrap gap-1.5">
               {project.technologies.map((t) => (
                 <li
                   key={t}
-                  className="rounded border border-border bg-panel px-1.5 py-0.5 font-mono text-[0.7rem] text-muted"
+                  className="border-border bg-panel text-muted rounded border px-1.5 py-0.5 font-mono text-[0.7rem]"
                 >
                   {t}
                 </li>
@@ -51,12 +52,14 @@ export function MetadataSidebar({ project }: { project: Project }) {
         </Row>
         <Row label="Disciplines">
           {project.disciplines && (
-            <span className="text-muted">{project.disciplines.join(" · ")}</span>
+            <span className="text-muted">
+              {project.disciplines.join(" · ")}
+            </span>
           )}
         </Row>
         <Row label="Deliverables">
           {project.deliverables && (
-            <ul className="list-disc space-y-1 pl-4 text-muted">
+            <ul className="text-muted list-disc space-y-1 pl-4">
               {project.deliverables.map((d) => (
                 <li key={d}>{d}</li>
               ))}
@@ -69,10 +72,10 @@ export function MetadataSidebar({ project }: { project: Project }) {
             <ul className="space-y-2">
               {project.metrics.map((m) => (
                 <li key={m.label} className="flex flex-col">
-                  <span className="font-heading text-base font-semibold text-foreground">
+                  <span className="font-heading text-foreground text-base font-semibold">
                     {m.value}
                   </span>
-                  <span className="text-xs text-muted">{m.label}</span>
+                  <span className="text-muted text-xs">{m.label}</span>
                 </li>
               ))}
             </ul>

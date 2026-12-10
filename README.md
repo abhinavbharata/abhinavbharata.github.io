@@ -185,7 +185,7 @@ home page.
 
 1. Drop the PDF at `public/resume/abhinav-bharata-resume.pdf`
    (or change `profile.resumePath` in `src/data/profile.ts`).
-2. Set `profile.resumeAvailable` to `true` (it is by default). Set to `false`
+2. Set `profile.resumeAvailable` to `true` after verifying the PDF. Set to `false`
    to hide all download buttons gracefully.
 
 ---
