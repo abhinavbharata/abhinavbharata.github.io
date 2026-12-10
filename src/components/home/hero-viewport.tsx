@@ -39,6 +39,15 @@ export default function HeroViewport({
 
     const canvas = canvasRef.current;
     if (!canvas) return;
+    try {
+      if (!canvas.getContext("webgl2", { antialias: true, alpha: true })) {
+        onError?.();
+        return;
+      }
+    } catch {
+      onError?.();
+      return;
+    }
     create(canvas)
       .then((s) => {
         if (cancelled) {

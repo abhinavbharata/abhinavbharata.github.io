@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ArrowRight, Download, Mail } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { HeroScene } from "@/components/home/hero-scene";
@@ -37,15 +37,13 @@ export function Hero() {
                 className="bg-accent inline-block h-px w-6"
                 aria-hidden="true"
               />
-              Mechanical Engineer · Thermal Systems · CFD
+              {profile.name}
             </p>
             <h1 className="font-heading text-foreground text-[2.6rem] leading-[1.02] font-bold tracking-tight sm:text-6xl">
-              Abhinav
-              <br />
-              Bharata
+              Mechanical Design, Thermal Engineering &amp; CFD
             </h1>
             <p className="font-heading text-foreground/85 mt-5 text-lg leading-snug font-medium sm:text-xl">
-              Mechanical engineering through design &amp; simulation.
+              {profile.primaryTitle}
             </p>
             <p className="text-muted mt-4 max-w-xl text-base leading-relaxed">
               {siteConfig.positioning.supporting}
@@ -55,12 +53,9 @@ export function Hero() {
                 View Engineering Projects
                 <ArrowRight className="h-4 w-4" />
               </Button>
-              {profile.resumeAvailable && (
-                <Button href={profile.resumePath} variant="secondary">
-                  <Download className="h-4 w-4" />
-                  Download Resume
-                </Button>
-              )}
+              <Button href="/resume" variant="secondary">
+                Digital résumé
+              </Button>
               <Button href="/contact" variant="ghost">
                 <Mail className="h-4 w-4" />
                 Contact Me

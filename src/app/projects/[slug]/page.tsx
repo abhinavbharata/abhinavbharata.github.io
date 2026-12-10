@@ -7,12 +7,8 @@ import { StatusBadge } from "@/components/ui/badge";
 import { Section, ContentLayout } from "@/components/projects/section";
 import { MetadataSidebar } from "@/components/projects/metadata-sidebar";
 import { RelatedProjects } from "@/components/projects/related-projects";
-import { CfdAgentDeepDive } from "@/components/cfd-agent/deep-dive";
 import { CtaBand } from "@/components/ui/cta-band";
 import { Button } from "@/components/ui/button";
-import { Callout } from "@/components/ui/callout";
-import { ConfidentialityNote } from "@/components/ui/confidentiality-note";
-import { ImagePlaceholder } from "@/components/ui/image-placeholder";
 import { JsonLd } from "@/components/ui/json-ld";
 import {
   getProjectBySlug,
@@ -40,6 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: project.seoDescription,
       url: `${siteConfig.url}/projects/${project.slug}`,
       type: "article",
+      images: ["/portfolio-preview.png"],
     },
   };
 }
@@ -58,11 +55,11 @@ function Bullets({
       {items.map((x) => (
         <li
           key={x}
-          className="relative pl-4 text-sm leading-relaxed text-foreground/85"
+          className="text-foreground/85 relative pl-4 text-sm leading-relaxed"
         >
           <span
             aria-hidden="true"
-            className={`absolute left-0 top-2.5 h-1 w-1 rounded-full ${color}`}
+            className={`absolute top-2.5 left-0 h-1 w-1 rounded-full ${color}`}
           />
           {x}
         </li>
@@ -83,16 +80,14 @@ export default async function ProjectCaseStudy({ params }: Props) {
     ? {
         "@context": "https://schema.org",
         "@type": "SoftwareSourceCode",
-        name: "cfd-agent",
+        name: project.title,
         description: project.seoDescription,
         url: `${siteConfig.url}/projects/cfd-agent`,
-        codeRepository: siteConfig.url,
         applicationCategory: "ScientificApplication",
         programmingLanguage: "Python",
         runtimePlatform: "OpenFOAM",
         author: { "@type": "Person", name: "Abhinav Bharata" },
         keywords: project.category.join(", "),
-        softwareVersion: "0.1.0",
       }
     : {
         "@context": "https://schema.org",
@@ -108,8 +103,11 @@ export default async function ProjectCaseStudy({ params }: Props) {
     <>
       <JsonLd data={jsonLd} />
       {/* Hero */}
-      <header className="relative overflow-hidden border-b border-border">
-        <div className="bg-blueprint pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+      <header className="border-border relative overflow-hidden border-b">
+        <div
+          className="bg-blueprint pointer-events-none absolute inset-0 opacity-60"
+          aria-hidden="true"
+        />
         <Container wide className="relative py-12 sm:py-16">
           <Breadcrumbs
             items={[
@@ -123,22 +121,22 @@ export default async function ProjectCaseStudy({ params }: Props) {
             {project.category.slice(0, 4).map((c) => (
               <span
                 key={c}
-                className="rounded-full border border-border bg-panel px-2.5 py-0.5 font-mono text-[0.7rem] text-muted"
+                className="border-border bg-panel text-muted rounded-full border px-2.5 py-0.5 font-mono text-[0.7rem]"
               >
                 {c}
               </span>
             ))}
             {project.period && (
-              <span className="font-mono text-[0.7rem] text-faint">
+              <span className="text-faint font-mono text-[0.7rem]">
                 {project.period}
               </span>
             )}
           </div>
-          <h1 className="mt-4 max-w-4xl text-3xl font-semibold leading-[1.12] tracking-tight sm:text-4xl">
+          <h1 className="mt-4 max-w-4xl text-3xl leading-[1.12] font-semibold tracking-tight sm:text-4xl">
             {project.title}
           </h1>
           {project.tagline && (
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+            <p className="text-muted mt-4 max-w-2xl text-lg leading-relaxed">
               {project.tagline}
             </p>
           )}
@@ -146,149 +144,32 @@ export default async function ProjectCaseStudy({ params }: Props) {
       </header>
 
       <Container wide className="py-16">
-        <ContentLayout
-          sidebar={<MetadataSidebar project={project} />}
-        >
+        <ContentLayout sidebar={<MetadataSidebar project={project} />}>
           <div className="space-y-14">
-            {/* Summary */}
-            <Section eyebrow="Summary" title="Overview">
-              <p className="text-base leading-relaxed text-foreground/90">
-                {project.summary}
-              </p>
+            <Section title="Problem and requirements">
+              <p>{project.problem}</p>
             </Section>
-
-            {/* Motivation (cfd-agent only) */}
-            {isCfdAgent && (
-              <Section eyebrow="Motivation" title="Why I built this">
-                <p className="text-base leading-relaxed text-foreground/90">
-                  Recent progress in AI within software and IT prompted a
-                  question: where could this be genuinely useful in mechanical
-                  engineering, rather than just a novelty? CFD stood out —
-                  OpenFOAM is powerful but has a steep setup and interpretation
-                  learning curve, and much of that friction is procedural rather
-                  than physics-driven. cfd-agent is my exploration of that
-                  question: using AI for interpretation and explanation while
-                  keeping simulation generation, execution, and validation fully
-                  deterministic and engineer-reviewed.
-                </p>
-              </Section>
-            )}
-
-            {/* Problem */}
-            <Section eyebrow="Problem" title="Engineering problem">
-              <p className="text-base leading-relaxed text-muted">
-                {project.problem}
-              </p>
+            <Section title="My contribution">
+              <p>{project.role}</p>
             </Section>
-
-            {/* Objectives + constraints */}
-            <div className="grid gap-8 sm:grid-cols-2">
-              <Section eyebrow="Objectives" title="Objectives">
-                <Bullets items={project.objectives} />
-              </Section>
-              <Section eyebrow="Constraints" title="Constraints">
-                <Bullets items={project.constraints} tone="success" />
-              </Section>
-            </div>
-
-            {/* Role */}
-            <Section eyebrow="Role" title="My role">
-              <p className="text-base leading-relaxed text-foreground/90">
-                {project.role}
-              </p>
-              {project.responsibilities.length > 0 && (
-                <div className="mt-4">
-                  <Bullets items={project.responsibilities} />
-                </div>
-              )}
+            <Section
+              title={isCfdAgent ? "Recorded demonstration" : "Verification"}
+            >
+              <Bullets items={project.validation ?? []} />
             </Section>
-
-            {/* cfd-agent deep dive (flagship only) */}
-            {isCfdAgent && <CfdAgentDeepDive />}
-
-            {/* Design process */}
-            {project.designProcess && project.designProcess.length > 0 && (
-              <Section eyebrow="Process" title="Design process">
-                <Bullets items={project.designProcess} />
-              </Section>
-            )}
-
-            {/* Analysis & simulation */}
-            {project.analysis && project.analysis.length > 0 && (
-              <Section eyebrow="Analysis" title="Analysis and simulation">
-                <Bullets items={project.analysis} />
-              </Section>
-            )}
-
-            {/* Validation */}
-            {project.validation && project.validation.length > 0 && (
-              <Section eyebrow="Validation" title="Testing and validation">
-                <Bullets items={project.validation} tone="success" />
-              </Section>
-            )}
-
-            {/* Results */}
-            <Section eyebrow="Results" title="Results">
-              <Bullets items={project.results} tone="success" />
-              {project.metrics.length > 0 && (
-                <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {project.metrics.map((m) => (
-                    <div
-                      key={m.label}
-                      className="rounded-lg border border-border bg-surface p-4"
-                    >
-                      <p className="font-heading text-xl font-semibold text-foreground">
-                        {m.value}
-                      </p>
-                      <p className="mt-1 text-xs font-medium text-foreground/90">
-                        {m.label}
-                      </p>
-                      {m.context && (
-                        <p className="mt-1.5 text-xs leading-relaxed text-muted">
-                          {m.context}
-                        </p>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )}
+            <Section title="Results and limitations">
+              <Bullets items={project.results} />
             </Section>
-
-            {/* Lessons */}
-            {project.lessons && project.lessons.length > 0 && (
-              <Section eyebrow="Lessons" title="Lessons learned">
-                <Callout tone="info">
-                  <ul className="space-y-1.5">
-                    {project.lessons.map((l) => (
-                      <li key={l}>{l}</li>
-                    ))}
-                  </ul>
-                </Callout>
+            <Section
+              title={isCfdAgent ? "Implemented workflow" : "Design decisions"}
+            >
+              <Bullets items={project.methods} />
+            </Section>
+            {project.roadmap?.length ? (
+              <Section title="Planned work">
+                <Bullets items={project.roadmap} />
               </Section>
-            )}
-
-            {/* Gallery */}
-            {project.images.length > 0 && (
-              <Section eyebrow="Gallery" title="Technical gallery">
-                <div className="grid gap-5 sm:grid-cols-2">
-                  {project.images.map((img) => (
-                    <ImagePlaceholder
-                      key={img.src}
-                      label={img.alt}
-                      caption={img.caption}
-                    />
-                  ))}
-                </div>
-                <p className="mt-4 text-xs text-faint">
-                  Placeholders for approved media — see the README to add images.
-                </p>
-              </Section>
-            )}
-
-            {/* Confidentiality */}
-            {project.confidentialityNote && (
-              <ConfidentialityNote note={project.confidentialityNote} />
-            )}
+            ) : null}
           </div>
         </ContentLayout>
 

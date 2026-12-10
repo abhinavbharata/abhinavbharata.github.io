@@ -12,7 +12,6 @@ export const dynamic = "force-static";
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
-  const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
     "",
@@ -25,15 +24,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
     "/privacy",
   ].map((path) => ({
-    url: `${base}${path}`,
-    lastModified: now,
+    url: `${base}${path}/`,
     changeFrequency: "monthly",
     priority: path === "" ? 1 : 0.7,
   }));
 
   const projectRoutes: MetadataRoute.Sitemap = projects.map((p) => ({
-    url: `${base}/projects/${p.slug}`,
-    lastModified: now,
+    url: `${base}/projects/${p.slug}/`,
     changeFrequency: "monthly",
     priority: p.featured ? 0.8 : 0.6,
   }));

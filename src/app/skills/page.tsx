@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { projects } from "@/data/projects";
 import type { Metadata } from "next";
 
 import { Container } from "@/components/ui/container";
@@ -30,10 +32,7 @@ export default function SkillsPage() {
         description="Capabilities across data-center infrastructure, CAD/BIM, thermal systems, CFD, product development, engineering AI, programming, and codes & standards."
       >
         <Breadcrumbs
-          items={[
-            { label: "Home", href: "/" },
-            { label: "Skills" },
-          ]}
+          items={[{ label: "Home", href: "/" }, { label: "Skills" }]}
         />
       </PageHeader>
 
@@ -47,16 +46,29 @@ export default function SkillsPage() {
                 description={group.description}
                 className="mb-5"
               />
-              <SkillGroupCard
-                title={group.title}
-                skills={group.skills}
-              />
+              <SkillGroupCard title={group.title} skills={group.skills} />
+              {projects
+                .filter((project) =>
+                  project.technologies.some((tool) =>
+                    group.skills.includes(tool),
+                  ),
+                )
+                .slice(0, 2)
+                .map((project) => (
+                  <Link
+                    className="text-accent mt-3 mr-4 inline-block text-sm underline"
+                    key={project.slug}
+                    href={`/projects/${project.slug}/`}
+                  >
+                    {project.shortTitle}
+                  </Link>
+                ))}
             </div>
           ))}
         </div>
 
         {/* Codes & standards */}
-        <div className="mt-16 space-y-8 border-t border-border pt-12">
+        <div className="border-border mt-16 space-y-8 border-t pt-12">
           <SectionHeading
             eyebrow="Codes & Standards"
             title="Codes and standards"
@@ -82,7 +94,10 @@ export default function SkillsPage() {
         </div>
       </Container>
 
-      <CtaBand eyebrow="Apply it" title="Need these capabilities on your next program?">
+      <CtaBand
+        eyebrow="Apply it"
+        title="Need these capabilities on your next program?"
+      >
         <Button href="/contact">Get in touch</Button>
         <Button href="/experience" variant="secondary">
           See the experience

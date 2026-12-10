@@ -33,10 +33,7 @@ function useActiveItem(pathname: string) {
         if (pathname === "/") best = "/";
         continue;
       }
-      if (
-        pathname === item.href ||
-        pathname.startsWith(item.href + "/")
-      ) {
+      if (pathname === item.href || pathname.startsWith(item.href + "/")) {
         if (best === null || item.href.length > best.length) {
           best = item.href;
         }
@@ -66,12 +63,31 @@ export function SiteHeader() {
     if (!open) return;
     const { overflow } = document.body.style;
     document.body.style.overflow = "hidden";
+    const trigger = document.activeElement as HTMLElement | null;
+    const controls = document.querySelectorAll<HTMLElement>(
+      "#mobile-menu button, #mobile-menu a",
+    );
+    controls[0]?.focus();
     const onKey = (e: KeyboardEvent) => {
+      const first = controls[0],
+        last = controls[controls.length - 1];
+      if (e.key === "Tab" && e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last?.focus();
+      } else if (
+        e.key === "Tab" &&
+        !e.shiftKey &&
+        document.activeElement === last
+      ) {
+        e.preventDefault();
+        first?.focus();
+      }
       if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = overflow;
+      trigger?.focus();
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -79,7 +95,7 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full border-b border-border/80 bg-background/85 backdrop-blur-md transition-all duration-200",
+        "border-border/80 bg-background/85 sticky top-0 z-50 w-full border-b backdrop-blur-md transition-all duration-200",
         compact ? "py-2" : "py-3",
       )}
     >
@@ -93,15 +109,15 @@ export function SiteHeader() {
           >
             <span
               aria-hidden="true"
-              className="grid h-9 w-9 place-items-center rounded-md border border-border bg-surface font-mono text-xs font-semibold tracking-tight text-accent"
+              className="border-border bg-surface text-accent grid h-9 w-9 place-items-center rounded-md border font-mono text-xs font-semibold tracking-tight"
             >
               AB
             </span>
             <span className="hidden flex-col leading-tight sm:flex">
-              <span className="font-heading text-sm font-semibold text-foreground">
+              <span className="font-heading text-foreground text-sm font-semibold">
                 Abhinav Bharata
               </span>
-              <span className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted">
+              <span className="text-muted font-mono text-[0.65rem] tracking-[0.14em] uppercase">
                 Mechanical Engineer
               </span>
             </span>
@@ -130,7 +146,7 @@ export function SiteHeader() {
                   {active && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-3 -bottom-px h-px bg-accent"
+                      className="bg-accent absolute inset-x-3 -bottom-px h-px"
                     />
                   )}
                 </Link>
@@ -148,7 +164,7 @@ export function SiteHeader() {
               <a
                 href={asset(profile.resumePath)}
                 download
-                className="hidden items-center gap-1.5 rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-contrast transition-colors hover:bg-accent-hover sm:inline-flex focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="bg-accent text-accent-contrast hover:bg-accent-hover hidden items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 sm:inline-flex"
               >
                 <Download className="h-4 w-4" />
                 Resume
@@ -160,7 +176,7 @@ export function SiteHeader() {
               aria-label="Open menu"
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-surface text-muted transition-colors hover:text-foreground lg:hidden"
+              className="border-border bg-surface text-muted hover:text-foreground inline-flex h-9 w-9 items-center justify-center rounded-md border transition-colors lg:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -170,10 +186,11 @@ export function SiteHeader() {
 
       {/* Mobile menu */}
       <div
+        inert={!open}
         id="mobile-menu"
         className={cn(
           "lg:hidden",
-          open ? "pointer-events-auto" : "pointer-events-none",
+          open ? "block" : "hidden",
         )}
       >
         {/* Overlay */}
@@ -181,7 +198,7 @@ export function SiteHeader() {
           aria-hidden="true"
           onClick={() => setOpen(false)}
           className={cn(
-            "fixed inset-0 top-0 z-40 bg-background/70 backdrop-blur-sm transition-opacity duration-200",
+            "bg-background/70 fixed inset-0 top-0 z-40 backdrop-blur-sm transition-opacity duration-200",
             open ? "opacity-100" : "opacity-0",
           )}
         />
@@ -191,11 +208,11 @@ export function SiteHeader() {
           aria-modal="true"
           aria-label="Site menu"
           className={cn(
-            "fixed inset-y-0 right-0 z-50 flex w-[88%] max-w-sm flex-col border-l border-border bg-panel shadow-2xl transition-transform duration-300 ease-out",
+            "border-border bg-panel fixed inset-y-0 right-0 z-50 flex w-[88%] max-w-sm flex-col border-l shadow-2xl transition-transform duration-300 ease-out",
             open ? "translate-x-0" : "translate-x-full",
           )}
         >
-          <div className="flex items-center justify-between border-b border-border px-5 py-4">
+          <div className="border-border flex items-center justify-between border-b px-5 py-4">
             <span className="font-heading text-sm font-semibold">
               Navigation
             </span>
@@ -203,7 +220,7 @@ export function SiteHeader() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close menu"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-surface text-muted hover:text-foreground"
+              className="border-border bg-surface text-muted hover:text-foreground inline-flex h-9 w-9 items-center justify-center rounded-md border"
             >
               <X className="h-5 w-5" />
             </button>
@@ -231,13 +248,13 @@ export function SiteHeader() {
               );
             })}
           </nav>
-          <div className="mt-auto space-y-3 border-t border-border px-5 py-4">
+          <div className="border-border mt-auto space-y-3 border-t px-5 py-4">
             <SocialLinks includeEmail={false} />
             {profile.resumeAvailable && (
               <a
                 href={asset(profile.resumePath)}
                 download
-                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-accent-contrast hover:bg-accent-hover"
+                className="bg-accent text-accent-contrast hover:bg-accent-hover inline-flex w-full items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium"
               >
                 <Download className="h-4 w-4" />
                 Download Resume

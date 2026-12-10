@@ -5,16 +5,13 @@ import type { Project } from "@/types";
 import { cn } from "@/lib/cn";
 import { Card } from "@/components/ui/card";
 import { Badge, StatusBadge } from "@/components/ui/badge";
-import { ImagePlaceholder } from "@/components/ui/image-placeholder";
 
 /** Category → icon-less label. Primary category surfaced first. */
 function PrimaryCategories({ project }: { project: Project }) {
   const cats = project.category.slice(0, 3);
   return (
     <div className="flex flex-wrap gap-1.5">
-      {project.personalProject && (
-        <Badge tone="accent">Personal Project</Badge>
-      )}
+      {project.personalProject && <Badge tone="accent">Personal Project</Badge>}
       {cats.map((c) => (
         <Badge key={c} tone="neutral">
           {c}
@@ -36,7 +33,6 @@ export function ProjectCard({
   project: Project;
   className?: string;
 }) {
-  const hero = project.images[0];
   const isCfdAgent = project.slug === "cfd-agent";
 
   return (
@@ -46,26 +42,17 @@ export function ProjectCard({
         className="flex h-full flex-col p-0 focus-visible:outline-2 focus-visible:outline-offset-2"
         aria-label={`View case study: ${project.title}`}
       >
-        {/* Media / placeholder */}
-        <div className="p-3 pb-0">
-          <ImagePlaceholder
-            label={hero?.alt ?? project.shortTitle ?? project.title}
-            caption={undefined}
-            aspect="16/10"
-          />
-        </div>
-
         <div className="flex flex-1 flex-col p-5 pt-4">
           <div className="flex items-center justify-between gap-3">
             <PrimaryCategories project={project} />
             <StatusBadge status={project.status} />
           </div>
 
-          <h3 className="mt-3 font-heading text-lg font-semibold tracking-tight text-foreground">
+          <h3 className="font-heading text-foreground mt-3 text-lg font-semibold tracking-tight">
             {project.shortTitle ?? project.title}
           </h3>
           {project.tagline && (
-            <p className="mt-1.5 text-sm leading-relaxed text-muted">
+            <p className="text-muted mt-1.5 text-sm leading-relaxed">
               {project.tagline}
             </p>
           )}
@@ -73,7 +60,7 @@ export function ProjectCard({
           <dl className="mt-4 space-y-2 text-xs">
             {project.role && (
               <div className="flex gap-2">
-                <dt className="w-16 shrink-0 font-mono uppercase tracking-wide text-faint">
+                <dt className="text-faint w-16 shrink-0 font-mono tracking-wide uppercase">
                   Role
                 </dt>
                 <dd className="text-muted">{project.role}</dd>
@@ -81,7 +68,7 @@ export function ProjectCard({
             )}
             {project.technologies.length > 0 && (
               <div className="flex gap-2">
-                <dt className="w-16 shrink-0 font-mono uppercase tracking-wide text-faint">
+                <dt className="text-faint w-16 shrink-0 font-mono tracking-wide uppercase">
                   Tools
                 </dt>
                 <dd className="text-muted">
@@ -93,12 +80,12 @@ export function ProjectCard({
           </dl>
 
           <div className="mt-4 flex flex-1 items-end">
-            <p className="line-clamp-2 text-sm leading-relaxed text-muted">
+            <p className="text-muted line-clamp-2 text-sm leading-relaxed">
               {project.results[0] ?? project.summary}
             </p>
           </div>
 
-          <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
+          <div className="border-border mt-5 flex items-center justify-between border-t pt-4">
             <span
               className={cn(
                 "inline-flex items-center gap-1.5 text-sm font-medium",
@@ -109,7 +96,7 @@ export function ProjectCard({
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
             {project.period && (
-              <span className="font-mono text-[0.7rem] text-faint">
+              <span className="text-faint font-mono text-[0.7rem]">
                 {project.period}
               </span>
             )}

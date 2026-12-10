@@ -221,3 +221,39 @@
 .container-prose {
   max-width: 72ch;
 }
+
+@media print {
+  body {
+    color: black;
+    background: white;
+  }
+  nav,
+  body > div > header,
+  footer,
+  button,
+  .eyebrow {
+    display: none !important;
+  }
+  main,
+  main header,
+  main section {
+    overflow: visible !important;
+  }
+  main section {
+    break-inside: auto;
+    margin-top: 1rem;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  li,
+  .resume-role {
+    break-inside: avoid;
+  }
+  main .py-16,
+  main .py-14 {
+    padding-block: 1rem;
+  }
+}
